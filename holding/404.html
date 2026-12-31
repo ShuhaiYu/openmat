@@ -114,7 +114,8 @@ h1{padding:0;font-size:min(4.15vw,11vh);line-height:1.06;letter-spacing:-.035em}
 .contact{justify-content:flex-start;gap:28px}
 @media(min-width:1151px) and (min-height:561px){h1{font-size:min(5.1vw,11vh);max-width:8em}}
 /* Arrival. Everything here is dropped again when it is over, and with reduced motion it never starts. */
-.anim .logo,.anim .card{animation:none}
+/* the older fade-in must stay off for good: tied to .anim it played again once the arrival was over */
+.logo,.card{animation:none!important}
 .anim .logo{overflow:visible}
 .anim .logo g>*{opacity:0;transition:transform 1s cubic-bezier(.2,.9,.25,1),opacity .45s linear}
 .anim .logo g:first-child>:nth-child(1){transform:translate(64px,-64px)}
