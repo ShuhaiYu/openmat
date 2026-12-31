@@ -1,3 +1,10 @@
+# Open Mat
+
+**现在线上是临时页**：`holding/`，一个不需要构建的静态页面，由根目录的 `vercel.json` 指定发布。
+恢复旧站：删除 `vercel.json` 和 `.vercelignore` 后推送即可，旧站源码（`src/`、`api/`）没有改动。
+
+---
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

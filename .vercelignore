@@ -1,0 +1,4 @@
+# The old site and its mail endpoint stay in the repository but are not published
+# while the temporary page in holding/ is live.
+api
+src
