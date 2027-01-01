@@ -40,7 +40,7 @@ main{width:100%;max-width:680px}
   border-radius:28px;background:var(--navy);box-shadow:0 48px 80px -40px rgba(4,30,60,.38)}
 .card canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:inherit;opacity:0;transition:opacity 1.2s linear}
 .card canvas.on{opacity:1}
-h1{margin:0;padding:36px 40px 0;font-size:3.25rem;line-height:1.1;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h2{margin:0;padding:36px 40px 0;font-size:3.25rem;line-height:1.1;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 /* Inset 16 + padding 24 = 40: the address lines up with the headline. */
 .contact{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 16px 16px;padding:16px 16px 16px 24px;
   border-radius:14px;background:rgba(160,200,240,.14);font-style:normal}
@@ -57,13 +57,13 @@ h1{margin:0;padding:36px 40px 0;font-size:3.25rem;line-height:1.1;font-weight:60
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:860px){
   :root{--edge:6vw}
-  h1{font-size:clamp(2.5rem,6.6vw,3.25rem)}
+  h2{font-size:clamp(2.5rem,6.6vw,3.25rem)}
 }
 @media(max-width:640px){
   :root{--edge:20px}
   .logo{width:min(82%,320px);margin-bottom:24px}
   .card{min-height:400px;gap:56px;border-radius:24px}
-  h1{padding:26px 24px 0;font-size:clamp(2rem,10.4vw,2.875rem);line-height:1.08}
+  h2{padding:26px 24px 0;font-size:clamp(2rem,10.4vw,2.875rem);line-height:1.08}
   .contact{margin:0 12px 12px;padding:12px;gap:8px;border-radius:14px}
   .contact a{font-size:clamp(.9375rem,4.3vw,1.125rem)}
   .contact button{min-width:80px;min-height:48px;padding:0 8px}
@@ -73,7 +73,7 @@ h1{margin:0;padding:36px 40px 0;font-size:3.25rem;line-height:1.1;font-weight:60
   main{max-width:860px}
   .logo{width:575px;margin-bottom:40px}
   .card{min-height:510px;border-radius:34px}
-  h1{padding:46px 52px 0;font-size:4.125rem}
+  h2{padding:46px 52px 0;font-size:4.125rem}
   .contact{margin:0 20px 20px;padding:22px 22px 22px 32px;border-radius:18px}
   .contact span,.contact button{font-size:1.125rem}
   .contact a{font-size:1.75rem}
@@ -83,7 +83,7 @@ h1{margin:0;padding:36px 40px 0;font-size:3.25rem;line-height:1.1;font-weight:60
   body{padding-top:20px;padding-bottom:20px}
   .logo{width:min(82%,250px);margin-bottom:16px}
   .card{min-height:0;gap:20px}
-  h1{padding-top:20px;font-size:2.25rem}
+  h2{padding-top:20px;font-size:2.25rem}
   .contact{padding-top:8px;padding-bottom:8px}
   .contact button{min-height:44px}
 }
@@ -101,7 +101,7 @@ main{max-width:none;display:flex;flex-direction:column;justify-content:space-bet
 .logo{width:clamp(220px,24vw,460px);margin:0}
 .card{display:block;min-height:0;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
 .ink{background:#fff;color:#000;mix-blend-mode:screen}
-h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;margin-left:-.05em}
+h2{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;margin-left:-.05em}
 .contact{margin:0;padding:clamp(28px,3.4vw,64px) 0 0;background:none;border-radius:0;justify-content:flex-start;gap:28px;align-items:baseline}
 .contact div{display:flex;align-items:baseline;gap:.5em;font-size:clamp(1.0625rem,1.75vw,2rem)}
 .contact span{color:#000;font-size:1em!important}
@@ -111,7 +111,7 @@ h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
 @media(max-width:640px){
   body{padding-top:28px;padding-bottom:28px}
   .logo{width:min(66%,260px)}
-  h1{font-size:min(13.6vw,15vh)}
+  h2{font-size:min(13.6vw,15vh)}
   .contact{display:flex;padding-top:36px;gap:16px;justify-content:space-between;align-items:flex-end}
   .contact div{display:block;font-size:1.125rem}
   .contact button{width:auto;margin:0}
@@ -128,24 +128,99 @@ h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
 .anim .logo g:first-child>:nth-child(n+4){transition-delay:.62s}
 .anim .logo g:last-child>*{transform:translateY(26px);transition-duration:.7s,.4s}
 .anim.go .logo g>*{opacity:1;transform:none!important}
-.anim h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .08em .24em;margin:-.12em -.08em -.24em}
-.anim h1 .w i{display:inline-block;font-style:normal;transform:translateY(125%);transition:transform .95s cubic-bezier(.16,.9,.25,1)}
-.anim.go h1 .w i{transform:none}
+.anim h2 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .08em .24em;margin:-.12em -.08em -.24em}
+.anim h2 .w i{display:inline-block;font-style:normal;transform:translateY(125%);transition:transform .95s cubic-bezier(.16,.9,.25,1)}
+.anim.go h2 .w i{transform:none}
 .anim .contact{opacity:0;transform:translateY(16px);transition:opacity .6s linear 1.5s,transform .9s cubic-bezier(.2,.8,.2,1) 1.5s}
 .anim.go .contact{opacity:1;transform:none}
 .anim[data-v=a] .contact{transform:none;opacity:1}
 
 /* the smallest phones: keep Copy inside the cloth */
 @media(max-width:349px){.contact{gap:10px!important}.contact a{font-size:.9375rem!important}}
+/* Two screens. First: the original first page (logo, blue card, its own words), measured from the old site.
+   Second: version A. One cloth lies behind both. */
+html{scroll-snap-type:y proximity}
+body{display:block;padding:0!important}
+.first,main{min-height:100vh;min-height:100svh;scroll-snap-align:start}
+main{padding:var(--edge) max(var(--edge),env(safe-area-inset-right)) var(--edge) max(var(--edge),env(safe-area-inset-left))}
+.first{position:relative;display:flex;align-items:center;padding:112px 12%}
+.first{isolation:isolate;background:#fff}
+/* the old site's own background: liquid on wide screens, this plain grey on phones, as it was */
+#ether{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#ether>div{width:100%;height:100%}
+@media(max-width:767px),(prefers-reduced-motion:reduce){#ether{background:linear-gradient(135deg,#f8f8f8 0%,#f0f0f0 50%,#e8e8e8 100%)}#ether>div{display:none}}
+.tag{position:absolute;top:32px;left:32px;display:grid;place-items:center;width:184px;height:56px;border-radius:28px;background:#fff;color:#0b0b0b;font-size:1.125rem;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.old{width:100%;max-width:600px}
+.mark{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.mark svg{display:block;flex:none;height:112px;width:auto}
+.mark svg+svg{height:96px}
+.mark svg:first-child>*{fill:#bf9950;stroke:#bf9950;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.blue{position:relative;min-height:350px;padding:33px;border-radius:24px;overflow:hidden;background:#042c52}
+.blue::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity .5s;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.25),transparent 80%)}
+@media(hover:hover){.blue:hover::before{opacity:.6}}
+.blue>*{position:relative;margin:0}
+.blue p:first-child{margin-bottom:16px;font-size:.75rem;line-height:16px;letter-spacing:.2em;text-transform:uppercase;color:#d4d4d4}
+.blue h1{margin-bottom:12px;font-size:2.25rem;line-height:40px;font-weight:600;letter-spacing:-.025em;color:#f5f5f5}
+.blue h1+p{margin-bottom:16px;line-height:24px;color:#d4d4d4}
+.blue p:last-child{font-size:.75rem;line-height:16px;letter-spacing:.15em;text-transform:uppercase;color:#a3a3a3}
+.next{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));display:grid;place-items:center;width:52px;height:52px;margin-left:-26px;color:#042c52;-webkit-tap-highlight-color:transparent}
+.next svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.next:focus-visible{outline-color:#042c52}
+@media(max-width:767px){
+  .first{padding:104px 6%}
+  .tag{top:28px;left:20px;width:152px;height:48px}
+  .mark svg{height:80px}.mark svg+svg{height:64px}
+  .mark{gap:min(16px,3vw)}
+  .blue{min-height:280px}.blue h1{font-size:1.875rem;line-height:36px;letter-spacing:-.025em}
+}
+@media(max-width:379px){.mark svg{height:64px}.mark svg+svg{height:52px}.blue{padding:28px 20px}.blue h1{font-size:min(1.875rem,8.2vw)}}
+@media(max-width:640px){main{padding-top:28px;padding-bottom:28px}h2{font-size:min(12.8vw,15vh)}}
+@media(max-height:560px){
+  main{padding-top:20px;padding-bottom:20px}
+  .first{padding-top:20px;padding-bottom:20px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .tag{display:none}
+  .mark{margin-bottom:14px}.mark svg{height:60px}.mark svg+svg{height:50px}
+  .blue{min-height:0;padding:22px 28px}.blue p:first-child,.blue h1+p{margin-bottom:10px}.blue h1{margin-bottom:6px;font-size:1.75rem;line-height:34px}
+  .next{left:auto;right:24px;margin:0}
+}
+/* the original entrance: the mark is drawn and filled, the letters rise, the card settles */
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .mark svg:first-child>*{stroke-dasharray:1;animation:draw 1.5s cubic-bezier(.45,0,.55,1) both,fill .5s 1.7s both}
+  .mark svg+svg>*{animation:letter .4s cubic-bezier(.2,.7,.2,1) both}
+  .blue{animation:settle 1.4s .3s cubic-bezier(.2,.8,.2,1) both}
+  .next svg{animation:nod 2.4s 3s ease-in-out infinite}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes fill{from{fill-opacity:0}}
+  @keyframes letter{from{opacity:0;transform:translateY(10px)}}
+  @keyframes settle{from{opacity:0;transform:scale(.95)}}
+  @keyframes nod{0%,60%,100%{transform:none}30%{transform:translateY(6px)}}
+}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function(e){e.className='anim';e.dataset.v='a';setTimeout(function(){e.classList.remove('anim')},6000)})(document.documentElement)}</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function(e){e.className='anim';e.dataset.v='a';setTimeout(function(){if(!e.dataset.live)e.classList.remove('anim')},6000)})(document.documentElement)}</script>
 </head>
 <body>
 <div class="pearl" aria-hidden="true"></div>
-<main>
+<header class="first">
+  <div id="ether" aria-hidden="true"></div>
+  <div class="tag">Open Mat</div>
+  <div class="old">
+    <div class="mark" role="img" aria-label="Open Mat Talent &amp; Media"><svg viewBox="0 0 226 226" aria-hidden="true"><path d="M225.42,42.15v123.32h-44.26v-24.44h19.83V24.43H84.38v45.92H59.95V0h123.32C206.55,0,225.42,18.87,225.42,42.15z" pathLength="1" style="animation-delay:0.0s,1.7s"/><polygon points="155.06,141.03 155.06,165.47 59.95,165.47 59.95,100.08 84.38,100.08 84.38,141.03" pathLength="1" style="animation-delay:0.1s,1.7s"/><path d="M148.92,93.76l-7.88,7.88v39.38h24.42v-63.8L148.92,93.76z M0,59.95v123.32c0,23.28,18.87,42.15,42.15,42.15h123.31V59.95H0z M141.04,200.98H24.43V84.38h116.61V200.98z" pathLength="1" style="animation-delay:0.2s,1.7s"/><polygon points="218.88,23.81 190.11,23.81 190.11,18.02 134.02,74.11 148.92,74.11 148.92,93.76" pathLength="1" style="animation-delay:0.3s,1.7s"/><polygon points="18.58,211.28 31.4,211.28 101.66,141.03 84.38,141.03 84.38,123.76 7.03,201.11 18.58,201.11" pathLength="1" style="animation-delay:0.4s,1.7s"/></svg><svg viewBox="270 0 730 225.42" aria-hidden="true"><path d="M292.96,120.57c-6.46-3.83-11.52-9.15-15.18-15.95c-3.66-6.8-5.49-14.42-5.49-22.86 c0-8.44,1.83-16.06,5.49-22.86c3.66-6.8,8.72-12.14,15.18-16.02s13.69-5.81,21.7-5.81c8.01,0,15.24,1.94,21.7,5.81 s11.52,9.21,15.18,16.02c3.66,6.8,5.49,14.42,5.49,22.86c0,8.44-1.83,16.06-5.49,22.86c-3.66,6.8-8.72,12.12-15.18,15.95 c-6.46,3.83-13.69,5.75-21.7,5.75C306.65,126.32,299.42,124.4,292.96,120.57z M292.7,96.22c2.15,4.31,5.14,7.69,8.98,10.14 c3.83,2.45,8.16,3.68,12.98,3.68c4.82,0,9.17-1.23,13.05-3.68c3.87-2.45,6.91-5.83,9.11-10.14c2.2-4.31,3.29-9.13,3.29-14.47 c0-5.42-1.1-10.29-3.29-14.6c-2.2-4.31-5.23-7.69-9.11-10.14s-8.22-3.68-13.05-3.68c-4.82,0-9.15,1.23-12.98,3.68 c-3.83,2.45-6.83,5.83-8.98,10.14c-2.15,4.31-3.23,9.17-3.23,14.6C289.47,87.09,290.55,91.92,292.7,96.22z" style="animation-delay:1.20s"/><path d="M453.51,45.91c4.48,4.69,6.72,10.91,6.72,18.66c0,7.41-2.24,13.39-6.72,17.95 c-4.48,4.57-10.38,6.85-17.7,6.85h-42.37v35.26h-16.4V38.87h58.77C443.13,38.87,449.03,41.22,453.51,45.91z M435.81,74 c2.41,0,4.35-0.79,5.81-2.39c1.46-1.59,2.2-3.68,2.2-6.26V62.9c0-2.58-0.73-4.67-2.2-6.26c-1.47-1.59-3.4-2.39-5.81-2.39h-42.37 V74H435.81z" style="animation-delay:1.22s"/><path d="M496.65,74h47.27v15.37h-47.27v19.76h63.42v15.5h-79.82V38.87h79.82v15.37h-63.42V74z" style="animation-delay:1.24s"/><path d="M598.04,65.35v59.29h-16.4V38.87h14.6l50.63,59.16V38.87h16.4v85.77h-14.85L598.04,65.35z" style="animation-delay:1.26s"/><path d="M760.53,90.28L744.38,66.9v57.74h-16.4V38.87h14.6l26.35,36.04l25.83-36.04h14.85v85.77h-16.4 V66.9l-16.28,23.38H760.53z" style="animation-delay:1.28s"/><path d="M900.03,124.64l-8.4-21.96h-39.78l-8.27,21.96h-17.31l33.45-85.77h24.41l33.45,85.77H900.03z M886.08,87.31l-14.6-35.65L857.4,87.31H886.08z" style="animation-delay:1.30s"/><path d="M1000,38.87v15.37h-32.68v70.39h-16.28V54.24h-32.68V38.87H1000z" style="animation-delay:1.32s"/><path d="M511.69,146.83v4.94h-13v28.52h-5.39v-28.52h-13.05v-4.94H511.69z" style="animation-delay:1.34s"/><path d="M546.16,180.29l-3.83-8.67h-15.82l-3.73,8.67h-5.75l14.56-33.71h5.29l15.12,33.71H546.16z M540.57,166.73l-6.25-13.96l-5.95,13.96H540.57z" style="animation-delay:1.36s"/><path d="M563.6,146.83h5.39v28.52h19.55v4.94H563.6V146.83z" style="animation-delay:1.38s"/><path d="M625.08,161.04v4.99h-18.9v9.32h25.4v4.94h-30.79v-33.46h30.79v4.94h-25.4v9.27H625.08z" style="animation-delay:1.40s"/><path d="M650.42,155.4v24.89h-5.39v-33.46h5.09l20.96,24.89v-24.89h5.39v33.46h-5.09L650.42,155.4z" style="animation-delay:1.42s"/><path d="M720.07,146.83v4.94h-13v28.52h-5.39v-28.52h-13.05v-4.94H720.07z" style="animation-delay:1.44s"/><path d="M753.88,165.4c1.38-1.56,3.31-3.03,5.79-4.41c-1.14-1.44-2.05-2.82-2.72-4.13 c-0.67-1.31-1.01-2.67-1.01-4.08c0-2.15,0.84-3.79,2.52-4.91c1.68-1.12,3.66-1.69,5.95-1.69c1.51,0,2.92,0.27,4.23,0.81 c1.31,0.54,2.37,1.34,3.18,2.42c0.81,1.08,1.21,2.35,1.21,3.83c0,1.85-0.54,3.38-1.61,4.59c-1.08,1.21-2.62,2.49-4.64,3.83 l5.44,7.66c0.71-1.38,1.26-2.65,1.66-3.83l0.1-0.45l4.54,1.11l-0.15,0.5c-0.34,1.28-0.71,2.39-1.11,3.35 c-0.4,0.96-0.92,1.91-1.56,2.85c0.74,0.74,1.49,1.46,2.27,2.17c0.77,0.71,1.53,1.31,2.27,1.81l0.45,0.25l-3.07,4.13l-0.4-0.3 c-1.44-0.77-3.02-2.05-4.74-3.83c-1.44,1.38-2.85,2.38-4.21,3c-1.36,0.62-3.02,0.93-4.96,0.93c-3.33,0-6.07-0.83-8.24-2.49 c-2.17-1.66-3.25-4.06-3.25-7.18C751.81,168.94,752.5,166.96,753.88,165.4z M758.64,175.2c1.02,1.04,2.39,1.56,4.11,1.56 c1.14,0,2.2-0.27,3.17-0.81c0.97-0.54,2.08-1.31,3.33-2.32l-7.11-9.37c-1.58,0.91-2.81,1.92-3.7,3.02 c-0.89,1.11-1.34,2.4-1.34,3.88C757.11,172.82,757.62,174.16,758.64,175.2z M763.2,157.26c0.03,0.03,0.32,0.37,0.86,1.01 l1.21-0.81c0.64-0.4,1.14-0.79,1.51-1.16c1.01-0.81,1.51-1.76,1.51-2.87c0-0.97-0.32-1.72-0.96-2.24 c-0.64-0.52-1.51-0.78-2.62-0.78c-1.08,0-1.97,0.17-2.67,0.5c-0.71,0.34-1.06,0.89-1.06,1.66 C760.99,154.02,761.72,155.58,763.2,157.26z" style="animation-delay:1.46s"/><path d="M826.9,166.89l-8.42-11.34v24.74h-5.39v-33.46h4.99l10.83,14.26l10.58-14.26h5.04v33.46h-5.39 V155.5l-8.52,11.39H826.9z" style="animation-delay:1.48s"/><path d="M883.19,161.04v4.99h-18.9v9.32h25.4v4.94H858.9v-33.46h30.79v4.94h-25.4v9.27H883.19z" style="animation-delay:1.50s"/><path d="M927.51,149.1c2.47,1.51,4.38,3.55,5.72,6.1c1.34,2.55,2.02,5.34,2.02,8.36 c0,2.99-0.67,5.76-2.02,8.32c-1.34,2.55-3.25,4.59-5.72,6.12c-2.47,1.53-5.33,2.29-8.59,2.29h-15.77v-33.46h15.77 C922.18,146.83,925.04,147.58,927.51,149.1z M918.92,175.35c2.15,0,4.03-0.55,5.64-1.64c1.61-1.09,2.84-2.54,3.68-4.33 c0.84-1.8,1.26-3.72,1.26-5.77c0-2.08-0.42-4.03-1.26-5.85c-0.84-1.81-2.07-3.27-3.68-4.36c-1.61-1.09-3.49-1.64-5.64-1.64 h-10.38v23.58H918.92z" style="animation-delay:1.52s"/><path d="M953.49,146.83v33.46h-5.39v-33.46H953.49z" style="animation-delay:1.54s"/><path d="M994.15,180.29l-3.83-8.67H974.5l-3.73,8.67h-5.75l14.56-33.71h5.29l15.12,33.71H994.15z M988.56,166.73l-6.25-13.96l-5.95,13.96H988.56z" style="animation-delay:1.56s"/><rect x="272.29" y="162.77" width="166.57" height="1.82" style="animation-delay:1.6s"/></svg></div>
+    <div class="blue">
+      <p>Open Mat Agency</p>
+      <h1>Own Your Brand.</h1>
+      <p>In the World's Largest Market.</p>
+      <p>Talent Management · IP Protection · Brand Localization</p>
+    </div>
+  </div>
+  <a class="next" href="#next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
+</header>
+<main id="next">
   <svg class="logo" viewBox="0 0 1000 225.42" role="img" aria-label="Open Mat Talent &amp; Media" xmlns="http://www.w3.org/2000/svg"><g fill="#BF9950"><path d="M225.42,42.15v123.32h-44.26v-24.44h19.83V24.43H84.38v45.92H59.95V0h123.32C206.55,0,225.42,18.87,225.42,42.15z"/><polygon points="155.06,141.03 155.06,165.47 59.95,165.47 59.95,100.08 84.38,100.08 84.38,141.03"/><path d="M148.92,93.76l-7.88,7.88v39.38h24.42v-63.8L148.92,93.76zM0,59.95v123.32c0,23.28,18.87,42.15,42.15,42.15h123.31V59.95H0zM141.04,200.98H24.43V84.38h116.61V200.98z"/><polygon points="218.88,23.81 190.11,23.81 190.11,18.02 134.02,74.11 148.92,74.11 148.92,93.76"/><polygon points="18.58,211.28 31.4,211.28 101.66,141.03 84.38,141.03 84.38,123.76 7.03,201.11 18.58,201.11"/></g><g fill="#0b0d10"><path d="M292.96,120.57c-6.46-3.83-11.52-9.15-15.18-15.95c-3.66-6.8-5.49-14.42-5.49-22.86c0-8.44,1.83-16.06,5.49-22.86c3.66-6.8,8.72-12.14,15.18-16.02s13.69-5.81,21.7-5.81c8.01,0,15.24,1.94,21.7,5.81s11.52,9.21,15.18,16.02c3.66,6.8,5.49,14.42,5.49,22.86c0,8.44-1.83,16.06-5.49,22.86c-3.66,6.8-8.72,12.12-15.18,15.95c-6.46,3.83-13.69,5.75-21.7,5.75C306.65,126.32,299.42,124.4,292.96,120.57zM292.7,96.22c2.15,4.31,5.14,7.69,8.98,10.14c3.83,2.45,8.16,3.68,12.98,3.68c4.82,0,9.17-1.23,13.05-3.68c3.87-2.45,6.91-5.83,9.11-10.14c2.2-4.31,3.29-9.13,3.29-14.47c0-5.42-1.1-10.29-3.29-14.6c-2.2-4.31-5.23-7.69-9.11-10.14s-8.22-3.68-13.05-3.68c-4.82,0-9.15,1.23-12.98,3.68c-3.83,2.45-6.83,5.83-8.98,10.14c-2.15,4.31-3.23,9.17-3.23,14.6C289.47,87.09,290.55,91.92,292.7,96.22z"/><path d="M453.51,45.91c4.48,4.69,6.72,10.91,6.72,18.66c0,7.41-2.24,13.39-6.72,17.95c-4.48,4.57-10.38,6.85-17.7,6.85h-42.37v35.26h-16.4V38.87h58.77C443.13,38.87,449.03,41.22,453.51,45.91zM435.81,74c2.41,0,4.35-0.79,5.81-2.39c1.46-1.59,2.2-3.68,2.2-6.26V62.9c0-2.58-0.73-4.67-2.2-6.26c-1.47-1.59-3.4-2.39-5.81-2.39h-42.37V74H435.81z"/><path d="M496.65,74h47.27v15.37h-47.27v19.76h63.42v15.5h-79.82V38.87h79.82v15.37h-63.42V74z"/><path d="M598.04,65.35v59.29h-16.4V38.87h14.6l50.63,59.16V38.87h16.4v85.77h-14.85L598.04,65.35z"/><path d="M760.53,90.28L744.38,66.9v57.74h-16.4V38.87h14.6l26.35,36.04l25.83-36.04h14.85v85.77h-16.4V66.9l-16.28,23.38H760.53z"/><path d="M900.03,124.64l-8.4-21.96h-39.78l-8.27,21.96h-17.31l33.45-85.77h24.41l33.45,85.77H900.03zM886.08,87.31l-14.6-35.65L857.4,87.31H886.08z"/><path d="M1000,38.87v15.37h-32.68v70.39h-16.28V54.24h-32.68V38.87H1000z"/><path d="M511.69,146.83v4.94h-13v28.52h-5.39v-28.52h-13.05v-4.94H511.69z"/><path d="M546.16,180.29l-3.83-8.67h-15.82l-3.73,8.67h-5.75l14.56-33.71h5.29l15.12,33.71H546.16zM540.57,166.73l-6.25-13.96l-5.95,13.96H540.57z"/><path d="M563.6,146.83h5.39v28.52h19.55v4.94H563.6V146.83z"/><path d="M625.08,161.04v4.99h-18.9v9.32h25.4v4.94h-30.79v-33.46h30.79v4.94h-25.4v9.27H625.08z"/><path d="M650.42,155.4v24.89h-5.39v-33.46h5.09l20.96,24.89v-24.89h5.39v33.46h-5.09L650.42,155.4z"/><path d="M720.07,146.83v4.94h-13v28.52h-5.39v-28.52h-13.05v-4.94H720.07z"/><path d="M753.88,165.4c1.38-1.56,3.31-3.03,5.79-4.41c-1.14-1.44-2.05-2.82-2.72-4.13c-0.67-1.31-1.01-2.67-1.01-4.08c0-2.15,0.84-3.79,2.52-4.91c1.68-1.12,3.66-1.69,5.95-1.69c1.51,0,2.92,0.27,4.23,0.81c1.31,0.54,2.37,1.34,3.18,2.42c0.81,1.08,1.21,2.35,1.21,3.83c0,1.85-0.54,3.38-1.61,4.59c-1.08,1.21-2.62,2.49-4.64,3.83l5.44,7.66c0.71-1.38,1.26-2.65,1.66-3.83l0.1-0.45l4.54,1.11l-0.15,0.5c-0.34,1.28-0.71,2.39-1.11,3.35c-0.4,0.96-0.92,1.91-1.56,2.85c0.74,0.74,1.49,1.46,2.27,2.17c0.77,0.71,1.53,1.31,2.27,1.81l0.45,0.25l-3.07,4.13l-0.4-0.3c-1.44-0.77-3.02-2.05-4.74-3.83c-1.44,1.38-2.85,2.38-4.21,3c-1.36,0.62-3.02,0.93-4.96,0.93c-3.33,0-6.07-0.83-8.24-2.49c-2.17-1.66-3.25-4.06-3.25-7.18C751.81,168.94,752.5,166.96,753.88,165.4zM758.64,175.2c1.02,1.04,2.39,1.56,4.11,1.56c1.14,0,2.2-0.27,3.17-0.81c0.97-0.54,2.08-1.31,3.33-2.32l-7.11-9.37c-1.58,0.91-2.81,1.92-3.7,3.02c-0.89,1.11-1.34,2.4-1.34,3.88C757.11,172.82,757.62,174.16,758.64,175.2zM763.2,157.26c0.03,0.03,0.32,0.37,0.86,1.01l1.21-0.81c0.64-0.4,1.14-0.79,1.51-1.16c1.01-0.81,1.51-1.76,1.51-2.87c0-0.97-0.32-1.72-0.96-2.24c-0.64-0.52-1.51-0.78-2.62-0.78c-1.08,0-1.97,0.17-2.67,0.5c-0.71,0.34-1.06,0.89-1.06,1.66C760.99,154.02,761.72,155.58,763.2,157.26z"/><path d="M826.9,166.89l-8.42-11.34v24.74h-5.39v-33.46h4.99l10.83,14.26l10.58-14.26h5.04v33.46h-5.39V155.5l-8.52,11.39H826.9z"/><path d="M883.19,161.04v4.99h-18.9v9.32h25.4v4.94H858.9v-33.46h30.79v4.94h-25.4v9.27H883.19z"/><path d="M927.51,149.1c2.47,1.51,4.38,3.55,5.72,6.1c1.34,2.55,2.02,5.34,2.02,8.36c0,2.99-0.67,5.76-2.02,8.32c-1.34,2.55-3.25,4.59-5.72,6.12c-2.47,1.53-5.33,2.29-8.59,2.29h-15.77v-33.46h15.77C922.18,146.83,925.04,147.58,927.51,149.1zM918.92,175.35c2.15,0,4.03-0.55,5.64-1.64c1.61-1.09,2.84-2.54,3.68-4.33c0.84-1.8,1.26-3.72,1.26-5.77c0-2.08-0.42-4.03-1.26-5.85c-0.84-1.81-2.07-3.27-3.68-4.36c-1.61-1.09-3.49-1.64-5.64-1.64h-10.38v23.58H918.92z"/><path d="M953.49,146.83v33.46h-5.39v-33.46H953.49z"/><path d="M994.15,180.29l-3.83-8.67H974.5l-3.73,8.67h-5.75l14.56-33.71h5.29l15.12,33.71H994.15zM988.56,166.73l-6.25-13.96l-5.95,13.96H988.56z"/><rect x="272.29" y="162.77" width="166.57" height="1.82"/></g></svg>
   <div class="card"><div class="ink">
-    <h1>An exciting new website is on the way.</h1>
+    <h2>An exciting new website is on the way.</h2>
     <address class="contact">
       <div><span>Contact:</span><a href="mailto:Shen@openmat.com.cn">Shen@openmat.com.cn</a></div>
       <button type="button" hidden aria-label="Copy email address">Copy</button>
@@ -230,7 +305,7 @@ h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
         gl.viewport(0, 0, c.width, c.height);
       },
       draw: function () {
-        var r = host.getBoundingClientRect(), H = page.clientHeight;
+        var r = host.getBoundingClientRect(), H = page.clientHeight; if (r.bottom < 0 || r.top > H) return;
         gl.uniform4f(u.w, r.left, H - r.bottom, r.width / c.width, r.height / c.height);
         gl.uniform1f(u.ref, ref()); gl.uniform1f(u.t, time); gl.uniform3f(u.m, x, y, k); gl.uniform2f(u.b, front, blow);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -242,7 +317,7 @@ h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
   }
 
   var page = document.querySelector('.pearl'), card = document.querySelector('.card');
-  var x = 0, y = 0, tx = 0, ty = 0, k = 0, tk = 0, time = 0, last = 0, front = -9, blow = 0, born = 0;
+  var x = 0, y = 0, tx = 0, ty = 0, k = 0, tk = 0, time = 0, last = 0, front = -9, blow = 0, born = 0, calm = null;
   function ref() { return Math.max(page.clientHeight, page.clientWidth * .56); }
   var all = [surface(page, false), surface(card, true)].filter(Boolean);
   function each(name) { all.forEach(function (s) { if (!s.dead) s[name](); }); }
@@ -251,19 +326,25 @@ h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
   resize(); each('show');
   addEventListener('resize', resize);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
-  if (still) return;
+  if (still) { addEventListener('scroll', function () { each('draw'); }, { passive: true }); return; }
 
   // The first gust brings the page in; after that a lighter one passes every nine seconds.
-  var root = document.documentElement, first = 2.3;
+  var root = document.documentElement, second = document.querySelector('main'), first = 2.3;
   function gust() {
     var n = born < 7 ? 0 : Math.floor((born - 7) / 9) + 1, u = n ? (born - 7 - (n - 1) * 9) / 3.4 : born / first;
     var far = page.clientWidth / ref() * 1.3 + .75; if (u > 1) { blow = 0; return; }
     front = -.35 + (far + .7) * (u * u * (3 - 2 * u) * .55 + u * .45); blow = (n ? .13 : .24) * Math.min(1, (1 - u) * 5, u * 8);
   }
-  arrive();
+  if (root.classList.contains('anim') && window.IntersectionObserver) {
+    root.dataset.live = 1; front = -9; card.style.webkitMaskImage = card.style.maskImage = 'linear-gradient(transparent,transparent)';
+    var io = new IntersectionObserver(function (e) {
+      if (!e[e.length - 1].isIntersecting) return; io.disconnect();
+      calm = function () { calm = null; born = 0; front = -9; blow = 0; arrive(); };
+    }, { threshold: .4 }); io.observe(document.querySelector('main'));
+  } else arrive();
   function arrive() {
     if (!root.classList.contains('anim')) return;
-    var h = document.querySelector('h1'), text = h.textContent, v = root.dataset.v, t0 = 0;
+    var h = document.querySelector('h2'), text = h.textContent, v = root.dataset.v, t0 = 0;
     [].forEach.call(document.querySelectorAll('.logo g:last-child>*'), function (e) { e.style.transitionDelay = .3 + e.getBBox().x / 1000 * .55 - .15 + 's'; });
     if (v !== 'a') {
       h.setAttribute('aria-label', text); h.textContent = '';
@@ -294,8 +375,8 @@ h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
     requestAnimationFrame(frame);
     if (now - last < (blow > .01 ? 15 : 30)) return;                // about 30 frames a second, 60 while a gust passes
     var dt = last ? Math.min(now - last, 100) / 1000 : 0, f = 1 - Math.exp(-dt * 3); last = now;
-    born += dt; gust(); time += dt * SPEED * (1 + 4 * Math.exp(-born * 1.3)); x += (tx - x) * f; y += (ty - y) * f; k += (tk - k) * f; tk *= Math.exp(-dt * .9);
-    each('draw');
+    born += dt; if (calm) { blow *= .8; if (blow < .004) calm(); } else gust(); time += dt * SPEED * (1 + 4 * Math.exp(-born * 1.3) * Math.min(1, born * 4)); x += (tx - x) * f; y += (ty - y) * f; k += (tk - k) * f; tk *= Math.exp(-dt * .9);
+    if (second.getBoundingClientRect().top < innerHeight) each('draw');
   });
   addEventListener('pointermove', function (e) {
     tx = e.clientX / ref() * 1.3 + 11.3; ty = (page.clientHeight - e.clientY) / ref() * 1.3 + 4.6;
@@ -303,6 +384,13 @@ h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
     tk = .28;
   }, { passive: true });
 })();
+// The first page's liquid background is the old site's own; phones and reduced motion keep the plain grey.
+(function () {
+  var wide = matchMedia('(min-width:768px) and (prefers-reduced-motion:no-preference)'), on = false;
+  function load() { if (on || !wide.matches) return; on = true; var s = document.createElement('script'); s.src = '/fluid.js'; document.body.appendChild(s); }
+  load(); if (wide.addEventListener) wide.addEventListener('change', load);
+})();
+(function () { var b = document.querySelector('.blue'); b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); b.style.setProperty('--x', e.clientX - r.left + 'px'); b.style.setProperty('--y', e.clientY - r.top + 'px'); }, { passive: true }); })();
 </script>
 </body>
 </html>
