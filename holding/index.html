@@ -94,25 +94,30 @@ h1{margin:0;padding:36px 40px 0;font-size:3.25rem;line-height:1.1;font-weight:60
 }
 @media(forced-colors:active){.card{border:1px solid}}
 @media print{.pearl{display:none}}
-/* B: half and half. The navy cloth hangs the full height of the screen beside the pearl. */
-body{padding:0;align-items:stretch}
-main{position:relative;width:52vw;min-width:600px;max-width:none;padding:clamp(40px,4.4vw,96px);display:flex;flex-direction:column}
-.logo{position:relative;z-index:1;width:clamp(260px,24vw,480px);margin:0}
-.logo g:last-child{fill:#fff}
-.card{position:absolute;inset:0;min-height:0;border-radius:0;box-shadow:24px 0 80px -20px rgba(4,30,60,.4);display:block}
-.ink{position:absolute;inset:auto clamp(40px,4.4vw,96px) clamp(40px,4.4vw,96px)}
-h1{padding:0;font-size:min(4.15vw,11vh);line-height:1.06;letter-spacing:-.035em}
-.contact{margin:clamp(56px,9vh,130px) 0 0;padding:0;background:none;border-radius:0;align-items:flex-end}
-.contact a{font-size:clamp(1.25rem,1.75vw,2rem);padding:4px 0 0}
-.contact button{min-width:0;min-height:44px;padding:0 2px;background:none;color:#e2c48b}
+/* A: no box. The words themselves are cut from the navy cloth and lie on the pearl. */
+:root{--edge:clamp(20px,3.4vw,72px)}
+body{padding-top:var(--edge);padding-bottom:var(--edge);align-items:stretch}
+main{max-width:none;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.logo{width:clamp(220px,24vw,460px);margin:0}
+.card{display:block;min-height:0;border-radius:0;box-shadow:none;mix-blend-mode:multiply}
+.ink{background:#fff;color:#000;mix-blend-mode:screen}
+h1{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;margin-left:-.05em}
+.contact{margin:0;padding:clamp(28px,3.4vw,64px) 0 0;background:none;border-radius:0;justify-content:flex-start;gap:28px;align-items:baseline}
+.contact div{display:flex;align-items:baseline;gap:.5em;font-size:clamp(1.0625rem,1.75vw,2rem)}
+.contact span{color:#000;font-size:1em!important}
+.contact a{padding:0;font-size:1em;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px}
+.contact button{min-width:0;min-height:44px;padding:0 4px;background:none;color:#000;font-size:clamp(1rem,1.2vw,1.375rem)}
 @media(hover:hover){.contact button:hover{background:none;text-decoration:underline;text-underline-offset:6px}}
-@media(max-width:1150px){main{width:100%;min-width:0;padding:36px}.logo g:last-child{fill:#0b0d10}.logo{width:min(66%,360px)}
-  .card{top:38%;box-shadow:0 -24px 80px -20px rgba(4,30,60,.35)}.ink{inset:36px;display:flex;flex-direction:column;justify-content:space-between}
-  h1{font-size:min(7.4vw,9vh)}.contact{margin:0}}
-@media(max-width:640px){main{padding:28px 24px}.ink{inset:32px 24px 28px}h1{font-size:12vw}.contact{display:flex}.contact a{font-size:1.125rem}.contact button{width:auto;margin:0}.logo{width:min(74%,280px)}}
-@media(max-height:560px){.card{top:0}.logo g:last-child{fill:#fff}.logo{width:220px}.ink{inset:auto 36px 24px;display:block}h1{font-size:min(6vw,40px)}.contact{margin-top:20px}}
-.contact{justify-content:flex-start;gap:28px}
-@media(min-width:1151px) and (min-height:561px){h1{font-size:min(5.1vw,11vh);max-width:8em}}
+@media(max-width:640px){
+  body{padding-top:28px;padding-bottom:28px}
+  .logo{width:min(66%,260px)}
+  h1{font-size:min(13.6vw,15vh)}
+  .contact{display:flex;padding-top:36px;gap:16px;justify-content:space-between;align-items:flex-end}
+  .contact div{display:block;font-size:1.125rem}
+  .contact button{width:auto;margin:0}
+}
+.card{margin:0 -16px}.ink{padding:0 16px 4px}
+@media(max-width:640px){.contact{justify-content:flex-start;gap:24px}}
 /* Arrival. Everything here is dropped again when it is over, and with reduced motion it never starts. */
 /* the older fade-in must stay off for good: tied to .anim it played again once the arrival was over */
 .logo,.card{animation:none!important}
@@ -133,7 +138,7 @@ h1{padding:0;font-size:min(4.15vw,11vh);line-height:1.06;letter-spacing:-.035em}
 /* the smallest phones: keep Copy inside the cloth */
 @media(max-width:349px){.contact{gap:10px!important}.contact a{font-size:.9375rem!important}}
 </style>
-<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function(e){e.className='anim';e.dataset.v='b';setTimeout(function(){e.classList.remove('anim')},6000)})(document.documentElement)}</script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){(function(e){e.className='anim';e.dataset.v='a';setTimeout(function(){e.classList.remove('anim')},6000)})(document.documentElement)}</script>
 </head>
 <body>
 <div class="pearl" aria-hidden="true"></div>
