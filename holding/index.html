@@ -139,10 +139,10 @@ h2{padding:0;font-size:min(7.7vw,17vh);line-height:1;letter-spacing:-.045em;marg
 @media(max-width:349px){.contact{gap:10px!important}.contact a{font-size:.9375rem!important}}
 /* Two screens. First: the original first page (logo, blue card, its own words), measured from the old site.
    Second: version A. One cloth lies behind both. */
-html{scroll-snap-type:y proximity}
+html{scroll-snap-type:y mandatory}
 body{display:block;padding:0!important}
 .first,main{min-height:100vh;min-height:100svh;scroll-snap-align:start}
-main{padding:var(--edge) max(var(--edge),env(safe-area-inset-right)) var(--edge) max(var(--edge),env(safe-area-inset-left))}
+main{min-height:100dvh;padding:var(--edge) max(var(--edge),env(safe-area-inset-right)) var(--edge) max(var(--edge),env(safe-area-inset-left))}
 .first{position:relative;display:flex;align-items:center;padding:112px 12%}
 .first{isolation:isolate;background:#fff}
 /* the old site's own background: liquid on wide screens, this plain grey on phones, as it was */
@@ -383,6 +383,56 @@ main{padding:var(--edge) max(var(--edge),env(safe-area-inset-right)) var(--edge)
     if (k < .01) { x = tx; y = ty; }
     tk = .28;
   }, { passive: true });
+})();
+// One gesture turns the page: wheel, trackpad, finger, keys or the arrow. The scrollbar still works as usual.
+(function () {
+  var root = document.documentElement, second = document.querySelector('main'), TIME = 750;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)'), moving = false, sum = 0, last = 0, y0 = null, x0 = 0, mine = false;
+  function place() { return Math.min(second.offsetTop, root.scrollHeight - innerHeight); }
+  // Which way may this gesture turn? 0 when the page itself still has something to scroll, or there is nothing that way.
+  function way(d) {
+    var y = scrollY, p = place();
+    if (d > 0) return y < p - 2 && y + innerHeight > second.offsetTop - 60 ? 1 : 0;
+    return y > 2 && y <= p + 2 ? -1 : 0;
+  }
+  function turn(d) {
+    var from = scrollY, to = d > 0 ? place() : 0, t0 = 0;
+    if (moving) return; sum = 0;
+    if (calm.matches) return scrollTo({ top: to, behavior: 'instant' });
+    moving = true; root.style.scrollSnapType = 'none';
+    requestAnimationFrame(function step(now) {
+      if (!t0) t0 = now;
+      var u = Math.min(1, (now - t0) / TIME), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2;
+      scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
+      if (u < 1) return requestAnimationFrame(step);
+      root.style.scrollSnapType = ''; moving = false;
+    });
+  }
+  function zoomed() { return window.visualViewport && visualViewport.scale > 1.01; }
+  addEventListener('wheel', function (e) {
+    if (e.ctrlKey || zoomed() || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (moving) return e.preventDefault();
+    var d = e.deltaY > 0 ? 1 : -1; if (!e.deltaY || !way(d)) return;
+    e.preventDefault();
+    var now = performance.now(); if (now - last > 250 || sum * d < 0) sum = 0; last = now;
+    sum += e.deltaY * (e.deltaMode ? 40 : 1); if (Math.abs(sum) > 8) turn(d);
+  }, { passive: false });
+  addEventListener('touchstart', function (e) { mine = false; y0 = e.touches.length === 1 && !zoomed() ? e.touches[0].clientY : null; x0 = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchmove', function (e) {
+    if (moving || mine) { if (e.cancelable) e.preventDefault(); return; }
+    if (y0 === null || e.touches.length > 1) return;
+    var dy = y0 - e.touches[0].clientY, d = dy > 0 ? 1 : -1;
+    if (!dy || Math.abs(x0 - e.touches[0].clientX) > Math.abs(dy) || !way(d) || !e.cancelable) return;
+    e.preventDefault(); if (Math.abs(dy) > 18) { mine = true; turn(d); }
+  }, { passive: false });
+  addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    var k = e.key, d = k === 'ArrowDown' || k === 'PageDown' || k === 'End' || (k === ' ' && !e.shiftKey) ? 1 : k === 'ArrowUp' || k === 'PageUp' || k === 'Home' || k === ' ' ? -1 : 0;
+    if (!d || (k === ' ' && /^(A|BUTTON)$/.test(e.target.tagName))) return;
+    if (moving) return e.preventDefault();
+    if (way(d)) { e.preventDefault(); turn(d); }
+  });
+  document.querySelector('.next').addEventListener('click', function (e) { e.preventDefault(); turn(1); });
 })();
 // The first page's liquid background is the old site's own; phones and reduced motion keep the plain grey.
 (function () {
